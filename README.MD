@@ -423,9 +423,15 @@ Copy-Item .env.example .env
 
 # Start the API (after app/main.py exists)
 uvicorn app.main:app --reload
+
+# Start the Frontend (in a new terminal)
+cd frontend
+pnpm install
+pnpm run dev
 ```
 
-Open `http://127.0.0.1:8000/docs` to inspect the development API. Do not expose this development configuration publicly without appropriate security settings.
+- Open `http://127.0.0.1:8000/docs` to inspect the FastAPI backend.
+- Open `http://localhost:5173` to explore the React + Vite frontend dashboard and AI copilot.
 
 ## Environment variables
 

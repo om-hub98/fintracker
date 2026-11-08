@@ -1,0 +1,4 @@
+# FinTracker Root Requirements
+# Points to app/requirements.txt
+-r app/requirements.txt
+
