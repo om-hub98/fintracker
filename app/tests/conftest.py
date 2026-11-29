@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from unittest.mock import AsyncMock, patch
 
 # Ensure root directory is in sys.path
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -16,6 +17,7 @@ from sqlalchemy.pool import StaticPool
 from app.main import app
 from app.db.session import Base, get_db
 from app.db.models import User, Category, Transaction
+from app.api.dependencies import get_current_user
 from app.core.security import get_current_user_id
 
 # In-memory SQLite engine for tests
@@ -42,14 +44,15 @@ def db_session():
     transaction = connection.begin()
     session = TestingSessionLocal(bind=connection)
 
-    # Seed baseline user & categories
-    user = User(id="test-user-1", email="test@fintracker.local")
-    other_user = User(id="test-user-2", email="other@fintracker.local")
+    # Seed baseline users & categories
+    demo_user = User(id="demo-user-1", email="demo@fintracker.local", base_currency="USD", timezone="Asia/Kolkata")
+    user = User(id="test-user-1", email="test@fintracker.local", base_currency="USD", timezone="Asia/Kolkata")
+    other_user = User(id="test-user-2", email="other@fintracker.local", base_currency="USD", timezone="Asia/Kolkata")
     cat1 = Category(id="cat-shopping", name="Shopping", transaction_type="expense")
     cat2 = Category(id="cat-groceries", name="Groceries", transaction_type="expense")
     cat3 = Category(id="cat-income", name="Salary", transaction_type="income")
 
-    session.add_all([user, other_user, cat1, cat2, cat3])
+    session.add_all([demo_user, user, other_user, cat1, cat2, cat3])
     session.commit()
 
     yield session
@@ -67,11 +70,7 @@ def client(db_session):
         finally:
             pass
 
-    def override_get_current_user_id():
-        return "test-user-1"
-
     app.dependency_overrides[get_db] = override_get_db
-    app.dependency_overrides[get_current_user_id] = override_get_current_user_id
 
     with TestClient(app) as test_client:
         yield test_client

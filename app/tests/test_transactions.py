@@ -11,7 +11,8 @@ def test_create_and_list_transactions(client):
         "merchant_name": "Target Store",
         "category_id": "cat-shopping",
     }
-    create_res = client.post("/api/v1/transactions", json=tx_payload)
+    headers = {"X-User-Id": "test-user-1"}
+    create_res = client.post("/api/v1/transactions", json=tx_payload, headers=headers)
     assert create_res.status_code == 201
     created_data = create_res.json()
     assert created_data["merchant_name"] == "Target Store"
@@ -19,7 +20,7 @@ def test_create_and_list_transactions(client):
     assert created_data["user_id"] == "test-user-1"
 
     # List transactions
-    list_res = client.get("/api/v1/transactions")
+    list_res = client.get("/api/v1/transactions", headers=headers)
     assert list_res.status_code == 200
     txs = list_res.json()
     assert len(txs) >= 1
@@ -36,6 +37,7 @@ def test_user_data_isolation(client):
             "transaction_type": "expense",
             "merchant_name": "User 1 Secret Purchase",
         },
+        headers={"X-User-Id": "test-user-1"},
     )
 
     # Request as test-user-2 using X-User-Id header

@@ -2,7 +2,7 @@ import React from 'react';
 import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
 import { Transaction } from '../../types/transaction';
-import { Award, ShieldCheck } from 'lucide-react';
+import { Award } from 'lucide-react';
 
 interface LargestExpensesCardProps {
   expenses: Transaction[];
@@ -75,11 +75,6 @@ export const LargestExpensesCard: React.FC<LargestExpensesCardProps> = ({
                     </p>
                     <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-400">
                       <span>{formattedDate}</span>
-                      {tx.paypal_order_id && (
-                        <span className="inline-flex items-center gap-0.5 text-[#0F766E] font-medium">
-                          <ShieldCheck className="w-2.5 h-2.5" /> PayPal
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>

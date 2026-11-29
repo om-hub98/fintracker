@@ -8,39 +8,39 @@ Modern React + TypeScript dashboard and conversational AI spending copilot for F
 
 ```text
 frontend/
-├── public/                 # Static assets
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
 ├── src/
-│   ├── assets/             # Brand logos and iconography
+│   ├── assets/             # Static assets and iconography
 │   ├── components/         # Modular UI components
 │   │   ├── analytics/      # Category breakdowns & largest expense cards
 │   │   ├── assistant/      # Chat messages and prompt pills
 │   │   ├── common/         # Buttons, inputs, badges, modals, cards
 │   │   ├── dashboard/      # Donut charts, stat cards, quick prompts
 │   │   ├── layout/         # TopBar, Sidebar, AppLayout
-│   │   ├── payments/       # PayPal Sandbox checkout card & status flows
-│   │   └── transactions/   # Transaction table, filters, modal forms
+│   │   └── transactions/   # Transaction table, filters, add-transaction modal
 │   ├── pages/              # Route views
 │   │   ├── DashboardPage.tsx
 │   │   ├── TransactionsPage.tsx
 │   │   ├── AnalyticsPage.tsx
-│   │   ├── CheckoutPage.tsx
 │   │   └── AssistantPage.tsx
 │   ├── services/           # Axios API service integrations
 │   │   ├── api.ts          # Central Axios client with dynamic X-User-Id header
 │   │   ├── transactionsApi.ts
 │   │   ├── analyticsApi.ts
-│   │   ├── paymentsApi.ts
 │   │   └── assistantApi.ts
 │   ├── types/              # TypeScript interfaces and data models
 │   │   ├── transaction.ts
 │   │   ├── analytics.ts
-│   │   ├── payment.ts
 │   │   └── assistant.ts
 │   ├── App.tsx             # Root router and layout wrapper
 │   ├── main.tsx            # React DOM mounting entry point
-│   └── index.css           # Tailwind directives and custom theme styles
+│   ├── index.css           # Tailwind directives and custom theme styles
+│   └── vite-env.d.ts       # Vite client type declarations
 ├── .env.example            # Example frontend environment variables
 ├── .gitignore              # Node / Vite gitignore
+├── Dockerfile              # Container build configuration
 ├── index.html              # Single page application HTML shell
 ├── package.json            # Dependencies and npm/pnpm scripts
 ├── pnpm-lock.yaml          # Pnpm lockfile
@@ -97,7 +97,6 @@ frontend/
 
 - **Executive Financial Dashboard**: Spending donut charts, monthly income vs expense summaries, quick AI prompt actions.
 - **Transaction Explorer**: Filterable transaction table with date ranges, categories, and types.
-- **PayPal Sandbox Checkout**: Real-time order creation and capture flow, with simulated sandbox fallback.
 - **Conversational AI Copilot**: Chat interface backed by deterministic backend analytics tools.
 - **User Context Switcher**: Seamlessly switch between active user profiles directly in the top bar.
 

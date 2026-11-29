@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
 import { Transaction } from '../../types/transaction';
-import { ArrowUpRight, ArrowDownRight, ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, ArrowRight } from 'lucide-react';
 
 interface RecentTransactionsTableProps {
   transactions: Transaction[];
@@ -73,11 +73,6 @@ export const RecentTransactionsTable: React.FC<RecentTransactionsTableProps> = (
                       </p>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="text-[11px] text-slate-400">{formattedDate}</span>
-                        {tx.paypal_order_id && (
-                          <span className="inline-flex items-center gap-0.5 text-[10px] text-[#0F766E] bg-teal-50 px-1.5 py-0.2 rounded font-medium">
-                            <ShieldCheck className="w-2.5 h-2.5" /> PayPal
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>

@@ -14,8 +14,6 @@ export interface Transaction {
   merchant_name?: string | null;
   category_id?: string | null;
   category?: Category | null;
-  paypal_order_id?: string | null;
-  paypal_capture_id?: string | null;
   transaction_date: string;
   created_at: string;
   updated_at: string;
@@ -40,7 +38,5 @@ export interface TransactionCreatePayload {
   merchant_name?: string;
   category_id?: string;
   transaction_date?: string;
-  paypal_order_id?: string;
-  paypal_capture_id?: string;
 }
 

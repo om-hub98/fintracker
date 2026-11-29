@@ -1,1 +1,1 @@
-# FinTracker integrations
+"""FinTracker external integrations."""

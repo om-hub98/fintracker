@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, Plus, User, CreditCard } from 'lucide-react';
+import { Menu, Plus, User } from 'lucide-react';
 import { Button } from '../common/Button';
 import { getStoredUserId, setStoredUserId } from '../../services/api';
-import { useNavigate } from 'react-router-dom';
 
 interface TopBarProps {
   onMenuClick: () => void;
@@ -11,7 +10,6 @@ interface TopBarProps {
 
 export const TopBar: React.FC<TopBarProps> = ({ onMenuClick, onOpenAddModal }) => {
   const [userId, setUserId] = useState(getStoredUserId());
-  const navigate = useNavigate();
 
   useEffect(() => {
     const handleUserChange = () => {
@@ -62,17 +60,6 @@ export const TopBar: React.FC<TopBarProps> = ({ onMenuClick, onOpenAddModal }) =
             <option value="hackathon-judge">hackathon-judge</option>
           </select>
         </div>
-
-        {/* Quick PayPal Pay shortcut */}
-        <Button
-          variant="outline"
-          size="sm"
-          icon={<CreditCard className="w-3.5 h-3.5 text-[#0F766E]" />}
-          onClick={() => navigate('/checkout')}
-          className="hidden sm:inline-flex text-[#0F766E] border-teal-200 hover:bg-teal-50"
-        >
-          PayPal Pay
-        </Button>
 
         {/* New Transaction button */}
         <Button

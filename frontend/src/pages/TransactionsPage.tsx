@@ -68,7 +68,6 @@ export const TransactionsPage: React.FC = () => {
       (tx) =>
         tx.merchant_name?.toLowerCase().includes(q) ||
         tx.category?.name.toLowerCase().includes(q) ||
-        tx.paypal_order_id?.toLowerCase().includes(q) ||
         tx.id.toLowerCase().includes(q)
     );
   }, [transactions, search]);
@@ -87,7 +86,7 @@ export const TransactionsPage: React.FC = () => {
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Complete history of verified financial transactions and PayPal sandbox checkouts.
+            Complete history of verified financial transactions.
           </p>
         </div>
 

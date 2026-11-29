@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Transaction } from '../../types/transaction';
 import { Badge } from '../common/Badge';
-import { ArrowUpRight, ArrowDownRight, ShieldCheck, ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface TransactionTableProps {
   transactions: Transaction[];
@@ -12,7 +12,6 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
   transactions,
   isLoading = false,
 }) => {
-  const [selectedPaypalTx, setSelectedPaypalTx] = useState<Transaction | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 10;
 
@@ -29,7 +28,6 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
               <th className="py-3 px-4">Merchant / Notes</th>
               <th className="py-3 px-4">Category</th>
               <th className="py-3 px-4">Type</th>
-              <th className="py-3 px-4">Payment Ref</th>
               <th className="py-3 px-4">Status</th>
               <th className="py-3 px-4 text-right">Amount</th>
             </tr>
@@ -37,13 +35,13 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
           <tbody className="divide-y divide-slate-100">
             {isLoading ? (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-slate-400 animate-pulse">
+                <td colSpan={6} className="py-12 text-center text-slate-400 animate-pulse">
                   Loading ledger transactions...
                 </td>
               </tr>
             ) : paginatedItems.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-12 text-center text-slate-400">
+                <td colSpan={6} className="py-12 text-center text-slate-400">
                   No matching transactions found.
                 </td>
               </tr>
@@ -101,22 +99,6 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
                     {/* Type */}
                     <td className="py-3.5 px-4 capitalize font-medium text-slate-600">
                       {tx.transaction_type}
-                    </td>
-
-                    {/* Payment Ref */}
-                    <td className="py-3.5 px-4 whitespace-nowrap">
-                      {tx.paypal_order_id ? (
-                        <button
-                          onClick={() => setSelectedPaypalTx(tx)}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0F766E] bg-teal-50 hover:bg-teal-100 border border-teal-200 px-2 py-0.5 rounded transition-colors"
-                        >
-                          <ShieldCheck className="w-3 h-3 text-[#14B8A6]" />
-                          <span className="font-mono">PayPal</span>
-                          <Info className="w-2.5 h-2.5 text-slate-400" />
-                        </button>
-                      ) : (
-                        <span className="text-slate-400 font-mono text-[11px]">Direct Entry</span>
-                      )}
                     </td>
 
                     {/* Status */}
@@ -179,44 +161,6 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
           </button>
         </div>
       </div>
-
-      {/* PayPal Details Popover Modal */}
-      {selectedPaypalTx && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/30 backdrop-blur-xs">
-          <div className="bg-white rounded-xl shadow-xl border border-slate-200 p-5 max-w-sm w-full space-y-3">
-            <div className="flex items-center gap-2 text-[#0F766E] font-semibold text-sm">
-              <ShieldCheck className="w-4 h-4" />
-              <span>PayPal Sandbox Reference</span>
-            </div>
-            <div className="text-xs space-y-2 bg-slate-50 p-3 rounded-lg border border-slate-200/60 font-mono">
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Order ID:</span>
-                <span className="text-[#0F172A] font-semibold break-all">
-                  {selectedPaypalTx.paypal_order_id}
-                </span>
-              </div>
-              {selectedPaypalTx.paypal_capture_id && (
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase">Capture ID:</span>
-                  <span className="text-[#0F172A] font-semibold break-all">
-                    {selectedPaypalTx.paypal_capture_id}
-                  </span>
-                </div>
-              )}
-              <div>
-                <span className="text-slate-400 block text-[10px] uppercase">Transaction ID:</span>
-                <span className="text-slate-600 break-all">{selectedPaypalTx.id}</span>
-              </div>
-            </div>
-            <button
-              onClick={() => setSelectedPaypalTx(null)}
-              className="w-full text-xs font-semibold py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

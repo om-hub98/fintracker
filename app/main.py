@@ -13,8 +13,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging, logger
+from app.core.errors import register_error_handlers
 from app.db.init_db import init_db
-from app.api.routes import health, transactions, analytics, payments, assistant
+from app.api.routes import health, auth, transactions, analytics, budgets, goals, recurring, overview, assistant
 
 
 @asynccontextmanager
@@ -37,12 +38,15 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    description="AI-powered budgeting & spending assistant with PayPal Sandbox payments",
-    version="0.1.0",
+    description="Deterministic personal-finance backend with budget planning, goals, forecasting, and AI copilot",
+    version="2.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan,
 )
+
+# Register standard error envelope handlers
+register_error_handlers(app)
 
 # CORS Middleware
 if settings.BACKEND_CORS_ORIGINS:
@@ -59,9 +63,13 @@ app.include_router(health.router)
 
 # Versioned API routes under /api/v1
 api_v1_prefix = settings.API_V1_STR
+app.include_router(auth.router, prefix=api_v1_prefix)
 app.include_router(transactions.router, prefix=api_v1_prefix)
+app.include_router(budgets.router, prefix=api_v1_prefix)
+app.include_router(goals.router, prefix=api_v1_prefix)
+app.include_router(recurring.router, prefix=api_v1_prefix)
+app.include_router(overview.router, prefix=api_v1_prefix)
 app.include_router(analytics.router, prefix=api_v1_prefix)
-app.include_router(payments.router, prefix=api_v1_prefix)
 app.include_router(assistant.router, prefix=api_v1_prefix)
 
 

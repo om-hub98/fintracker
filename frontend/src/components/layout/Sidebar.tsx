@@ -5,7 +5,6 @@ import {
   Receipt,
   PieChart,
   Bot,
-  CreditCard,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -20,7 +19,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     { to: '/transactions', label: 'Transactions', icon: Receipt },
     { to: '/analytics', label: 'Analytics', icon: PieChart },
     { to: '/assistant', label: 'AI Assistant', icon: Bot, badge: 'Copilot' },
-    { to: '/checkout', label: 'PayPal Sandbox', icon: CreditCard },
   ];
 
   return (
@@ -49,7 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 AI
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">Budget & PayPal Copilot</p>
+            <p className="text-[11px] text-slate-400">Personal Finance Copilot</p>
           </div>
         </div>
 
@@ -97,10 +95,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         <div className="p-4 border-t border-slate-100">
           <div className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/60 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-[#0F172A]">PayPal Sandbox</p>
+              <p className="text-xs font-medium text-[#0F172A]">FinTracker Engine</p>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
-                <span className="text-[11px] text-slate-500">Connected</span>
+                <span className="text-[11px] text-slate-500">Active</span>
               </div>
             </div>
             <span className="text-[10px] font-mono text-slate-400 bg-white px-2 py-1 rounded border border-slate-200">
