@@ -3,7 +3,7 @@ from decimal import Decimal
 from typing import Optional, List
 from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
-from app.db.models import Goal, GoalContribution, Category
+from app.db.models import Goal, GoalContribution
 from app.schemas.goal import GoalCreate, GoalUpdate, GoalContributionCreate
 from app.domain.money import quantize, ZERO
 from app.core.errors import NotFoundError, ValidationError

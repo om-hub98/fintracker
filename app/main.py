@@ -49,6 +49,7 @@ app = FastAPI(
 register_error_handlers(app)
 
 # CORS Middleware
+# can be moved to a new file to optimize the app
 if settings.BACKEND_CORS_ORIGINS:
     app.add_middleware(
         CORSMiddleware,

@@ -14,7 +14,7 @@ from app.schemas.goal import (
     GoalContributionRead,
 )
 from app.services.goal_progress import get_progress_strategy
-from app.core.errors import NotFoundError, ValidationError
+from app.core.errors import NotFoundError
 
 
 class GoalService:

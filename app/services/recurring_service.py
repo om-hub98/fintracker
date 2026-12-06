@@ -1,10 +1,10 @@
 import calendar
 from datetime import date, datetime, timedelta, time
 from decimal import Decimal
-from typing import List, Optional, Tuple, Dict
+from typing import List, Optional, Dict
 from sqlalchemy.orm import Session, joinedload
-from app.db.models import RecurringRule, Transaction, User, Category
-from app.domain.enums import RecurringFrequency, TransactionType, TransactionSource
+from app.db.models import RecurringRule, Transaction, User
+from app.domain.enums import RecurringFrequency, TransactionSource
 from app.domain.money import quantize, ZERO
 from app.repositories.recurring_repository import RecurringRepository
 from app.repositories.transaction_repository import TransactionRepository

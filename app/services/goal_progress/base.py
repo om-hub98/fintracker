@@ -6,8 +6,8 @@ from sqlalchemy.orm import Session
 from app.db.models import Goal, User
 from app.domain.periods import Period
 from app.domain.enums import PeriodType, ProgressStatus
-from app.domain.money import quantize, pct, ZERO
-from app.schemas.goal import GoalProgress, GoalProgressPeriod
+from app.domain.money import quantize
+from app.schemas.goal import GoalProgress
 
 
 class ProgressStrategy(ABC):

@@ -1,6 +1,5 @@
-from typing import List, Optional, Tuple
+from typing import List, Tuple
 from sqlalchemy.orm import Session
-from app.db.models import Transaction, Category
 from app.repositories.transaction_repository import TransactionRepository
 from app.schemas.transaction import (
     TransactionCreate,

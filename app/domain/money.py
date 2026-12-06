@@ -4,7 +4,6 @@ from typing import Optional, Union
 TWO_PLACES = Decimal("0.01")
 ZERO = Decimal("0.00")
 
-
 def quantize(amount: Union[Decimal, str, int, float, None]) -> Decimal:
     """Quantizes an amount to 2 decimal places using ROUND_HALF_UP."""
     if amount is None:

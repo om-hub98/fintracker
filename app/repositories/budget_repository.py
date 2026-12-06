@@ -1,11 +1,10 @@
 from datetime import date
-from typing import Optional, List
+from typing import Optional
 from sqlalchemy.orm import Session, joinedload
-from app.db.models import Budget, BudgetItem, Category
+from app.db.models import Budget, BudgetItem
 from app.schemas.budget import BudgetCreateOrUpdate, BudgetItemCreate
 from app.domain.money import quantize
-from app.core.errors import NotFoundError, ConflictError
-
+from app.core.errors import NotFoundError
 
 class BudgetRepository:
     @staticmethod

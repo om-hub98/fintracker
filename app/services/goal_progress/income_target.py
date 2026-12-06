@@ -1,5 +1,4 @@
 from datetime import date
-from decimal import Decimal
 from sqlalchemy.orm import Session
 from app.db.models import Goal, User
 from app.domain.money import quantize, pct, ZERO
