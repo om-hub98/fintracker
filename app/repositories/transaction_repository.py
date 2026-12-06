@@ -1,7 +1,6 @@
 from datetime import datetime, date, time, timezone
-from decimal import Decimal
 from typing import List, Optional, Tuple
-from sqlalchemy import func, desc, or_
+from sqlalchemy import desc, or_
 from sqlalchemy.orm import Session, joinedload, Query
 from app.db.models import Transaction, Category, User
 from app.schemas.transaction import (
@@ -11,7 +10,7 @@ from app.schemas.transaction import (
     CategoryCreate,
     CategoryUpdate,
 )
-from app.domain.money import quantize, safe_ratio, pct
+from app.domain.money import quantize
 
 
 class TransactionRepository:

@@ -1,7 +1,6 @@
 import calendar
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import Optional
 from app.domain.enums import PeriodType
 
 

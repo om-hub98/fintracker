@@ -1,7 +1,6 @@
 import logging
 import sys
 
-
 def setup_logging(level: str = "INFO") -> None:
     """Configures structured console logging for the application."""
     log_level = getattr(logging, level.upper(), logging.INFO)

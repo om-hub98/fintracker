@@ -1,8 +1,7 @@
-from typing import Type, TypeVar, Optional, List
+from typing import Type, TypeVar
 from sqlalchemy.orm import Session, Query
 
 T = TypeVar("T")
-
 
 class BaseRepository:
     """Base repository providing user-scoped query helpers."""

@@ -1,7 +1,6 @@
 from datetime import date
-from decimal import Decimal
 from sqlalchemy.orm import Session
-from app.db.models import Goal, User, Transaction
+from app.db.models import Goal, User
 from app.domain.money import quantize, pct, ZERO
 from app.repositories.transaction_repository import TransactionRepository
 from app.schemas.goal import GoalProgress, GoalProgressPeriod

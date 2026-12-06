@@ -10,7 +10,6 @@ ph = PasswordHasher()
 
 ALGORITHM = "HS256"
 
-
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Verifies a plain text password against an Argon2 hash."""
     if not hashed_password:
@@ -19,7 +18,6 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return ph.verify(hashed_password, plain_password)
     except (VerifyMismatchError, VerificationError):
         return False
-
 
 def get_password_hash(password: str) -> str:
     """Generates an Argon2 secure hash for a plain text password."""

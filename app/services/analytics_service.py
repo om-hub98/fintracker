@@ -3,10 +3,10 @@ from decimal import Decimal
 from typing import Optional, List, Tuple, Dict
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
-from app.db.models import User, Category, Transaction
+from app.db.models import User, Transaction
 from app.domain.periods import Period
 from app.domain.enums import PeriodType
-from app.domain.money import quantize, safe_ratio, pct, ZERO
+from app.domain.money import quantize, ZERO
 from app.repositories.transaction_repository import TransactionRepository
 from app.schemas.analytics import (
     SpendingSummary,

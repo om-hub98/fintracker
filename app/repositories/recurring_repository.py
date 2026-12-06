@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Optional, List
 from sqlalchemy.orm import Session, joinedload
-from app.db.models import RecurringRule, Category
+from app.db.models import RecurringRule
 from app.schemas.recurring import RecurringRuleCreate, RecurringRuleUpdate
 from app.domain.money import quantize
 from app.core.errors import ConflictError

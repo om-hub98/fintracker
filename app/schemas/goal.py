@@ -1,8 +1,8 @@
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Optional, List
+from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
-from app.domain.enums import GoalType, PeriodType, GoalStatus, ProgressStatus
+from app.domain.enums import GoalType, PeriodType, GoalStatus
 
 
 class GoalBase(BaseModel):

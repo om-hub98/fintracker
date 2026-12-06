@@ -2,7 +2,7 @@ from datetime import date
 from decimal import Decimal
 from typing import Optional, Dict
 from sqlalchemy.orm import Session
-from app.db.models import User, Category, Transaction
+from app.db.models import User
 from app.domain.periods import Period
 from app.domain.money import quantize, pct, ZERO
 from app.domain.enums import BudgetStatus
