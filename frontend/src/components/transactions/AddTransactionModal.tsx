@@ -5,6 +5,7 @@ import { Select } from '../common/Select';
 import { Button } from '../common/Button';
 import { transactionsApi } from '../../services/transactionsApi';
 import { Category } from '../../types/transaction';
+import { DEFAULT_CURRENCY } from '../../utils/currency';
 
 interface AddTransactionModalProps {
   isOpen: boolean;
@@ -19,7 +20,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
 }) => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [amount, setAmount] = useState('');
-  const [currency, setCurrency] = useState('USD');
+  const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
   const [type, setType] = useState<'expense' | 'income'>('expense');
   const [categoryId, setCategoryId] = useState('');
   const [merchantName, setMerchantName] = useState('');
@@ -150,6 +151,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
               options={[
+                { value: 'INR', label: 'INR (₹)' },
                 { value: 'USD', label: 'USD ($)' },
                 { value: 'EUR', label: 'EUR (€)' },
                 { value: 'GBP', label: 'GBP (£)' },

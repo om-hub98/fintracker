@@ -4,6 +4,7 @@ import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
 import { Transaction } from '../../types/transaction';
 import { ArrowUpRight, ArrowDownRight, ArrowRight } from 'lucide-react';
+import { formatCurrency } from '../../utils/currency';
 
 interface RecentTransactionsTableProps {
   transactions: Transaction[];
@@ -48,10 +49,7 @@ export const RecentTransactionsTable: React.FC<RecentTransactionsTableProps> = (
                 day: 'numeric',
               });
 
-              const formattedAmount = new Intl.NumberFormat('en-US', {
-                style: 'currency',
-                currency: tx.currency || 'USD',
-              }).format(Number(tx.amount));
+              const formattedAmount = formatCurrency(tx.amount, tx.currency);
 
               return (
                 <div key={tx.id} className="py-3 flex items-center justify-between gap-3 text-xs hover:bg-slate-50/60 px-1 rounded-lg transition-colors">

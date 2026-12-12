@@ -94,6 +94,7 @@ export const TransactionFilters: React.FC<TransactionFiltersProps> = ({
           className="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[#0F172A] focus:outline-none focus:border-[#2563EB] cursor-pointer"
         >
           <option value="">All Currencies</option>
+          <option value="INR">INR (₹)</option>
           <option value="USD">USD ($)</option>
           <option value="EUR">EUR (€)</option>
           <option value="GBP">GBP (£)</option>

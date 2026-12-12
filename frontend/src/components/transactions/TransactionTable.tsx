@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Transaction } from '../../types/transaction';
 import { Badge } from '../common/Badge';
 import { ArrowUpRight, ArrowDownRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { formatCurrency } from '../../utils/currency';
 
 interface TransactionTableProps {
   transactions: Transaction[];
@@ -54,10 +55,7 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
                   day: 'numeric',
                 });
 
-                const formattedAmount = new Intl.NumberFormat('en-US', {
-                  style: 'currency',
-                  currency: tx.currency || 'USD',
-                }).format(Number(tx.amount));
+                const formattedAmount = formatCurrency(tx.amount, tx.currency);
 
                 return (
                   <tr key={tx.id} className="hover:bg-slate-50/70 transition-colors">
