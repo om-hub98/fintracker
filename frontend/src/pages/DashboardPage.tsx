@@ -7,6 +7,7 @@ import { analyticsApi } from '../services/analyticsApi';
 import { transactionsApi } from '../services/transactionsApi';
 import { SpendingSummary, CategoryBreakdownResponse } from '../types/analytics';
 import { Transaction } from '../types/transaction';
+import { DEFAULT_CURRENCY, formatCurrency } from '../utils/currency';
 import {
   TrendingUp,
   TrendingDown,
@@ -63,12 +64,9 @@ export const DashboardPage: React.FC = () => {
   const totalIncomeNum = summary ? Number(summary.total_income) : 0;
   const totalExpenseNum = summary ? Number(summary.total_expenses) : 0;
   const netBalanceNum = totalIncomeNum - totalExpenseNum;
+  const activeCurrency = summary?.currency || DEFAULT_CURRENCY;
 
-  const formatCurrency = (val: number) =>
-    new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: summary?.currency || 'USD',
-    }).format(val);
+  const formatAmount = (val: number) => formatCurrency(val, activeCurrency);
 
   return (
     <div className="space-y-6">
@@ -103,7 +101,7 @@ export const DashboardPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           title="Total Income"
-          amount={isLoading ? '...' : formatCurrency(totalIncomeNum)}
+          amount={isLoading ? '...' : formatAmount(totalIncomeNum)}
           subtitle="Salary & inflows recorded"
           variant="positive"
           icon={<TrendingUp className="w-4 h-4" />}
@@ -116,7 +114,7 @@ export const DashboardPage: React.FC = () => {
 
         <StatCard
           title="Total Expenses"
-          amount={isLoading ? '...' : formatCurrency(totalExpenseNum)}
+          amount={isLoading ? '...' : formatAmount(totalExpenseNum)}
           subtitle="Purchases & subscriptions"
           variant="negative"
           icon={<TrendingDown className="w-4 h-4" />}
@@ -129,7 +127,7 @@ export const DashboardPage: React.FC = () => {
 
         <StatCard
           title="Net Cashflow"
-          amount={isLoading ? '...' : `${netBalanceNum >= 0 ? '+' : ''}${formatCurrency(netBalanceNum)}`}
+          amount={isLoading ? '...' : `${netBalanceNum >= 0 ? '+' : ''}${formatAmount(netBalanceNum)}`}
           subtitle={netBalanceNum >= 0 ? 'Surplus balance' : 'Deficit balance'}
           variant={netBalanceNum >= 0 ? 'primary' : 'negative'}
           icon={<Wallet className="w-4 h-4" />}
@@ -146,7 +144,7 @@ export const DashboardPage: React.FC = () => {
           amount={isLoading ? '...' : String(summary?.transaction_count || 0)}
           subtitle={
             summary && summary.transaction_count > 0
-              ? `Avg ticket ${formatCurrency(totalExpenseNum / (summary.transaction_count || 1))}`
+              ? `Avg ticket ${formatAmount(totalExpenseNum / (summary.transaction_count || 1))}`
               : 'Ledger entries'
           }
           variant="secondary"
@@ -164,7 +162,7 @@ export const DashboardPage: React.FC = () => {
         <SpendingDonut
           categories={breakdown?.categories || []}
           totalExpenses={breakdown?.total_expenses || 0}
-          currency={breakdown?.currency || 'USD'}
+          currency={breakdown?.currency || DEFAULT_CURRENCY}
           isLoading={isLoading}
         />
 

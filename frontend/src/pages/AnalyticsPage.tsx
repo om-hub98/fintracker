@@ -3,7 +3,8 @@ import { CategoryBreakdownCard } from '../components/analytics/CategoryBreakdown
 import { LargestExpensesCard } from '../components/analytics/LargestExpensesCard';
 import { analyticsApi } from '../services/analyticsApi';
 import { CategoryBreakdownResponse, LargestExpensesResponse, SpendingSummary } from '../types/analytics';
-import { RefreshCw, TrendingDown, DollarSign } from 'lucide-react';
+import { RefreshCw, TrendingDown } from 'lucide-react';
+import { DEFAULT_CURRENCY, formatCurrency } from '../utils/currency';
 
 export const AnalyticsPage: React.FC = () => {
   const [summary, setSummary] = useState<SpendingSummary | null>(null);
@@ -45,10 +46,10 @@ export const AnalyticsPage: React.FC = () => {
     };
   }, [loadAnalytics]);
 
-  const totalExpenseFormatted = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: summary?.currency || 'USD',
-  }).format(Number(summary?.total_expenses || 0));
+  const totalExpenseFormatted = formatCurrency(
+    summary?.total_expenses || 0,
+    summary?.currency
+  );
 
   return (
     <div className="space-y-6">
@@ -118,7 +119,7 @@ export const AnalyticsPage: React.FC = () => {
         <CategoryBreakdownCard
           categories={breakdown?.categories || []}
           totalExpenses={breakdown?.total_expenses || 0}
-          currency={breakdown?.currency || 'USD'}
+          currency={breakdown?.currency || DEFAULT_CURRENCY}
           isLoading={isLoading}
         />
 

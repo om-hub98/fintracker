@@ -104,11 +104,12 @@ frontend/
 
 ```powershell
 # Create and activate a virtual environment
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+cd .\app
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 
 # Install dependencies
-pip install -r app/requirements.txt
+pip install -r requirements.txt
 
 # Configure environment variables
 Copy-Item app/.env.example app/.env
@@ -120,7 +121,7 @@ cd ..
 python -m app.scripts.seed_demo_data
 
 # Start FastAPI server
-uvicorn app.main:app --reload --port 8000
+uvicorn main:app --reload --port 8080
 ```
 
 - Swagger UI: `http://127.0.0.1:8000/docs`

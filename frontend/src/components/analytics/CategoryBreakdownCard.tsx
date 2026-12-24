@@ -2,6 +2,7 @@ import React from 'react';
 import { Card } from '../common/Card';
 import { CategoryBreakdownItem } from '../../types/analytics';
 import { PieChart } from 'lucide-react';
+import { DEFAULT_CURRENCY, formatCurrency } from '../../utils/currency';
 
 interface CategoryBreakdownCardProps {
   categories: CategoryBreakdownItem[];
@@ -13,13 +14,10 @@ interface CategoryBreakdownCardProps {
 export const CategoryBreakdownCard: React.FC<CategoryBreakdownCardProps> = ({
   categories,
   totalExpenses,
-  currency = 'USD',
+  currency = DEFAULT_CURRENCY,
   isLoading = false,
 }) => {
-  const formattedTotal = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-  }).format(Number(totalExpenses));
+  const formattedTotal = formatCurrency(totalExpenses, currency);
 
   return (
     <Card className="h-full">
@@ -50,10 +48,7 @@ export const CategoryBreakdownCard: React.FC<CategoryBreakdownCardProps> = ({
       ) : (
         <div className="divide-y divide-slate-100 pt-3">
           {categories.map((cat) => {
-            const formattedCatAmount = new Intl.NumberFormat('en-US', {
-              style: 'currency',
-              currency,
-            }).format(Number(cat.total_amount));
+            const formattedCatAmount = formatCurrency(cat.total_amount, currency);
 
             return (
               <div key={cat.category_name} className="py-3.5 space-y-1.5">

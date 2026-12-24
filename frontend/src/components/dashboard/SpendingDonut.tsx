@@ -2,6 +2,7 @@ import React from 'react';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 import { Card } from '../common/Card';
 import { CategoryBreakdownItem } from '../../types/analytics';
+import { DEFAULT_CURRENCY, formatCurrency } from '../../utils/currency';
 
 interface SpendingDonutProps {
   categories: CategoryBreakdownItem[];
@@ -23,7 +24,7 @@ const PALETTE = [
 export const SpendingDonut: React.FC<SpendingDonutProps> = ({
   categories,
   totalExpenses,
-  currency = 'USD',
+  currency = DEFAULT_CURRENCY,
   isLoading = false,
 }) => {
   const chartData = categories.map((cat) => ({
@@ -33,10 +34,7 @@ export const SpendingDonut: React.FC<SpendingDonutProps> = ({
     count: cat.transaction_count,
   }));
 
-  const formattedTotal = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency,
-  }).format(Number(totalExpenses));
+  const formattedTotal = formatCurrency(totalExpenses, currency);
 
   return (
     <Card className="h-full flex flex-col justify-between">
@@ -74,7 +72,7 @@ export const SpendingDonut: React.FC<SpendingDonutProps> = ({
                         <div className="bg-[#0F172A] text-white text-xs rounded-lg py-1.5 px-3 shadow-lg">
                           <p className="font-semibold">{data.name}</p>
                           <p className="text-slate-300">
-                            ${Number(data.value).toFixed(2)} ({data.percentage}%)
+                            {formatCurrency(data.value, currency)} ({data.percentage}%)
                           </p>
                           <p className="text-slate-400 text-[10px]">
                             {data.count} {data.count === 1 ? 'purchase' : 'purchases'}
