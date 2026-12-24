@@ -1,8 +1,13 @@
-from decimal import Decimal
+from datetime import date
+from app.domain.enums import PeriodType
+from app.domain.periods import Period
 
 
 def test_goals_lifecycle_and_progress(client):
     headers = {"X-User-Id": "test-user-1"}
+    today = date.today()
+    year_period = Period.for_date(PeriodType.YEARLY, today)
+    month_period = Period.for_date(PeriodType.MONTHLY, today)
 
     # 1. Create a sinking fund goal
     sink_res = client.post(
@@ -12,8 +17,8 @@ def test_goals_lifecycle_and_progress(client):
             "goal_type": "sinking_fund",
             "period_type": "yearly",
             "target_amount": "50000.00",
-            "start_date": "2026-01-01",
-            "end_date": "2026-12-31",
+            "start_date": year_period.start.isoformat(),
+            "end_date": year_period.end.isoformat(),
             "notes": "Rainy day stash",
         },
         headers=headers,
@@ -56,8 +61,8 @@ def test_goals_lifecycle_and_progress(client):
             "period_type": "monthly",
             "target_amount": "8000.00",
             "category_id": "cat-shopping",
-            "start_date": "2026-11-01",
-            "end_date": "2026-11-30",
+            "start_date": month_period.start.isoformat(),
+            "end_date": month_period.end.isoformat(),
         },
         headers=headers,
     )
@@ -72,7 +77,7 @@ def test_goals_lifecycle_and_progress(client):
             "currency": "USD",
             "transaction_type": "expense",
             "category_id": "cat-shopping",
-            "transaction_date": "2026-11-05T12:00:00Z",
+            "transaction_date": f"{month_period.start.isoformat()}T12:00:00Z",
             "status": "COMPLETED",
         },
         headers=headers,

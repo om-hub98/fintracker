@@ -77,7 +77,7 @@ jobs:
 
       - name: Lint & Typecheck
         run: |
-          pnpm lint --if-present
+          pnpm run --if-present lint
           pnpm exec tsc --noEmit
 
       - name: Build frontend
